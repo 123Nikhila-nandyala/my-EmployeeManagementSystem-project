@@ -1,0 +1,153 @@
+package tapacademy.com;
+
+import java.util.Scanner;
+
+class Employee{
+	int id;
+	String name;
+	double salary;
+	String department;
+	public Employee(int id, String name, double salary, String department) {
+		this.id = id;
+		this.name = name;
+		this.salary = salary;
+		this.department = department;
+	}
+	void display() {
+		System.out.println(id+" "+name+" "+salary+" "+department);
+	}
+	
+}
+
+public class EmployeeManagementSystem {
+	static Scanner sc = new Scanner(System.in);
+	static int n= sc.nextInt();
+	static Employee[] employees= new Employee[n];
+	static int count=0;
+	static void addEmployee() {
+		System.out.println("Enter Id: ");
+		int id = sc.nextInt();
+		sc.nextLine();
+		System.out.println("Enter Name: ");
+		String name =sc.nextLine();
+		System.out.println("Enter the Salary");
+		double salary=sc.nextDouble();
+		sc.nextLine();
+		System.out.println("Enter Department");
+		String department=sc.nextLine();
+		
+		employees[count++] = new Employee(id, name, salary, department);
+		System.out.println("EMployee added successfully");
+	}
+	static void viewEmployees() {
+		if(count==0) {
+			System.out.println("No employees found");
+			return;
+		}
+		System.out.println("ID , Name, Salary, Department");
+		System.out.println("--------------------------------");
+		for(int i=0;i<count;i++) {
+			employees[i].display();
+		}
+	}
+	static void searchEmployee() {
+		System.out.println("Enter Employee ID to search: ");
+		int id = sc.nextInt();
+		for(int i =0;i<count;i++) {
+			if(employees[i].id==id) {
+				System.out.println("Employee founnd:");
+				employees[i].display();
+				return;
+			}
+		}
+		System.out.println("Employee not found");
+	}
+	static void updateEmployee() {
+		System.out.println("Enter Employee ID to update: ");
+		int id = sc.nextInt();
+		for(int i =0;i<count;i++) {
+			if(employees[i].id==id) {
+				System.out.println("Enter new Salary: ");
+				employees[i].salary=sc.nextDouble();
+				sc.nextLine();
+				System.out.println("Enter new Department: ");
+				employees[i].department = sc.nextLine();
+				System.out.println("Employee update successfully");
+				return;
+				
+			}
+		}
+		System.out.println("Employee not found");
+	}
+	static void deleteEmployee() {
+		System.out.println("Enter Employee ID to delete: ");
+		int id = sc.nextInt();
+		for(int i=0;i<count;i++) {
+			if(employees[i].id==id) {
+				for(int j=i;j<count-1;j++) {
+					employees[j] =employees[j+1];
+				}
+				employees[count -1] = null;
+				count--;
+				System.out.println("Employee deleted successfully");
+				return;
+			}
+		}
+		System.out.println("Employee not found");
+	}
+
+	public static void main(String[] args) {
+		// TODO Auto-generated method stub
+		int choice;
+		do {
+			System.out.println("Employee Management System");
+			System.out.println("1. Add Employee");
+			System.out.println("2. View Employees");
+			System.out.println("3. Search Employee");
+			System.out.println("4. Update Employee");
+			System.out.println("5. Delete Employee");
+			System.out.println("6. Exit");
+			System.out.println("Enter your choice: ");
+			choice = sc.nextInt();
+			
+			switch(choice) {
+			case 1:
+				addEmployee();
+				break;
+				
+			case 2:
+				viewEmployees();
+				break;
+				
+			case 3:
+				searchEmployee();
+				break;
+				
+			case 4:
+				updateEmployee();
+				break;
+				
+			case 5:
+				deleteEmployee();
+				break;
+				
+			case 6:
+				System.out.println("Exit");
+				break;
+				
+			default:
+				System.out.println("Invalid choice");
+				
+			}
+			
+			
+			
+		}
+		while(choice !=6);
+
+	}
+
+}
+
+
+
